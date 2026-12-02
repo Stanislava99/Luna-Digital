@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { CONTACT_EMAIL, FOUNDING, unsplash } from "@/lib/site";
 import { ClaimFoundingButton, FoundingSpots } from "./FoundingCard";
 import { MoonBadge } from "./MoonBadge";
+import { MARK_VIEWBOX, MOON_D } from "@/lib/brand";
 
 const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10" /></svg>;
 
@@ -16,19 +17,20 @@ export function Hero({ locale }: { locale: Locale }) {
   const { t, href } = getI18n(locale);
   return (
     <section className="hero">
-      <div className="hero__bg" aria-hidden="true"></div>
-      <div className="container hero__center">
+      <div className="hero__bg" aria-hidden="true">
+        <svg className="hero__moon" viewBox={MARK_VIEWBOX}><path d={MOON_D} /></svg>
+      </div>
+      <div className="container hero__copy">
         {/* No <Reveal> here: it hides content until JavaScript runs, which delays the first paint of the main text */}
         <a className="badge" href="#founding">
           <MoonBadge />
-          <span className="badge__arrow" aria-hidden="true">→</span>
         </a>
         <h1 className="hero__title"><Rich text={t("Booking websites for <em>holiday rentals</em>")} /></h1>
         <p className="hero__lead">
           {t("Websites that bring you more direct bookings, for villas, apartments, guesthouses and small businesses. With online booking, calendars synced with Airbnb & Booking.com, and a fixed price agreed before we start.")}
         </p>
         <div className="hero__ctas">
-          <Link href={href("/builder")} className="btn btn--primary btn--lg">{t("Plan your website")}{" "}<span aria-hidden="true">→</span></Link>
+          <Link href={href("/builder")} className="btn btn--amber btn--lg">{t("Plan your website")}</Link>
           <a href="#work" className="btn btn--ghost btn--lg">{t("See services & prices")}</a>
         </div>
         <ul className="trust">
@@ -106,7 +108,7 @@ export function PlannerPromo({ locale }: { locale: Locale }) {
             <h2><Rich text={t("Have a rental? Design your website in <em>2 minutes</em>.")} /></h2>
             <p className="promo__sub">{t("Pick a style, switch on a gallery, calendar or online booking, and watch your future website build itself. Tell us your wish, request the price, and we'll email it to you. No sign-up.")}</p>
             <ol className="promo__steps">{steps.map((s, i) => <li key={s}><b>{i + 1}</b>{t(s)}</li>)}</ol>
-            <Link href={href("/builder")} className="btn btn--light btn--lg">{t("Start planning")}{" "}<span aria-hidden="true">→</span></Link>
+            <Link href={href("/builder")} className="btn btn--amber btn--lg">{t("Start planning")}</Link>
           </div>
           <Link href={href("/builder")} className="promo__visual" aria-label={t("Open the website planner")}>
             <div className="pm">

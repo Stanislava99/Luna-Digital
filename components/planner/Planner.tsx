@@ -114,7 +114,6 @@ export function Planner() {
     if (x.id === "domain" && on) toast(t("We'll set up {domain} (if it's free)", { domain: `${slug(plan)}.com` }));
   }
 
-  const sectionCount = plan.features.length + 1; // + home page
 
   return (
     <div className="bp">
@@ -239,7 +238,6 @@ export function Planner() {
           <div className="bp-foot">
             <div className="bp-total" aria-live="polite">
               <span>{t("Your website")}</span>
-              <b key={sectionCount} className={loaded ? "bump" : undefined}>{t("Sections: {n}", { n: sectionCount })}</b>
               <small>{t("about {range} weeks", { range: buildWeeks(plan) })}</small>
             </div>
             <div className="bp-nav">

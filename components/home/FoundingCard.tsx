@@ -16,7 +16,7 @@ export function ClaimFoundingButton() {
   }
   return (
     <button
-      className="btn btn--light"
+      className="btn btn--amber"
       type="button"
       onClick={() => {
         prefill((f) => ({
@@ -26,7 +26,7 @@ export function ClaimFoundingButton() {
         toast(t("Founding spot selected"));
       }}
     >
-      {t("Claim a founding spot")} <span aria-hidden="true">→</span>
+      {t("Claim a founding spot")}
     </button>
   );
 }
