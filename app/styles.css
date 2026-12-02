@@ -84,8 +84,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1px solid var(--border); transition: box-shadow .3s, background .3s;
 }
 .nav.is-scrolled .nav__inner { background: rgba(255,255,255,.9); box-shadow: 0 8px 30px -12px rgba(15,17,35,.18); }
-.logo { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-head); font-weight: 700; font-size: 1.08rem; letter-spacing: -0.02em; }
-.logo__mark { width: 24px; height: 24px; fill: var(--accent); }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); line-height: 0; }
+.logo__mark { width: auto; height: 34px; flex: none; overflow: visible; }
+.logo__moon, .logo__roof-fill { fill: currentColor; }
+.logo__roof { fill: none; stroke: currentColor; stroke-width: 17; }
+.logo__window { fill: #f2b851; }
+.logo__word { display: inline-flex; }
+.logo__word svg { height: 30px; width: auto; overflow: visible; }
+.logo__luna { fill: none; stroke: currentColor; stroke-width: 22; stroke-linejoin: miter; stroke-miterlimit: 10; }
+.logo__digital { fill: currentColor; font-family: var(--f-montserrat), "Montserrat", system-ui, sans-serif; font-size: 52px; font-weight: 400; }
 .nav__links { display: flex; align-items: center; white-space: nowrap; gap: 4px; font-size: .9rem; font-weight: 500; }
 .nav__links a:not(.btn) { color: var(--muted); padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
 .nav__links a:not(.btn):hover { color: var(--text); background: rgba(15,17,35,.04); }

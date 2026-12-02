@@ -1,7 +1,7 @@
 /* Static homepage sections (server components: no JavaScript sent to the browser). */
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { LogoMark } from "@/components/Logo";
+import { LogoMark, Wordmark } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { Rich } from "@/components/Rich";
 import { getI18n } from "@/lib/dictionaries";
@@ -306,7 +306,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="footer">
       <div className="container footer__inner">
         <div>
-          <a href={href("/")} className="logo"><LogoMark /><span>Luna Digital</span></a>
+          <a href={href("/")} className="logo" aria-label={t("Luna Digital home")}><LogoMark /><Wordmark /></a>
           <p className="footer__tag">{t("Booking websites for rentals and small businesses.")}</p>
         </div>
         <nav className="footer__links" aria-label={t("Footer")}>

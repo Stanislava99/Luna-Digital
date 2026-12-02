@@ -13,7 +13,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useI18n } from "@/components/I18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { LogoMark } from "@/components/Logo";
+import { LogoMark, Wordmark } from "@/components/Logo";
 import { Rich } from "@/components/Rich";
 import { useToast } from "@/components/Toast";
 import { track } from "@/lib/analytics";
@@ -120,7 +120,7 @@ export function Planner() {
     <div className="bp">
       <h1 className="sr-only">{t("Plan your holiday rental website")}</h1>
       <header className="bp-head">
-        <Link href={href("/")} className="logo" aria-label={t("Luna Digital home")}><LogoMark gradient /><span>Luna Digital</span></Link>
+        <Link href={href("/")} className="logo" aria-label={t("Luna Digital home")}><LogoMark /><Wordmark /></Link>
         <ol className="stepper" aria-label={t("Steps")}>
           {STEPS.map((s, i) => (
             <li key={s.label}>
