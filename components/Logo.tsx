@@ -1,31 +1,46 @@
 import Link from "next/link";
+import { CHIMNEY, LUNA_CLIP, LUNA_D, MARK_VIEWBOX, MOON_D, PANE_SIZE, ROOF_D, WINDOW_PANES, WORD_VIEWBOX } from "@/lib/brand";
 
-export function LogoMark({ gradient = false }: { gradient?: boolean }) {
-  if (!gradient) {
-    return (
-      <svg viewBox="0 0 32 32" className="logo__mark" aria-hidden="true">
-        <path d="M20 3a13 13 0 1 0 9 22A11 11 0 0 1 20 3z" />
-      </svg>
-    );
-  }
+/* Crescent moon with a house tucked inside and one lit window. */
+export function LogoMark(_props: { gradient?: boolean } = {}) {
   return (
-    <svg viewBox="0 0 32 32" className="logo__mark" aria-hidden="true">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e8edff" />
-          <stop offset="1" stopColor="#8b9cff" />
-        </linearGradient>
-      </defs>
-      <path d="M20 3a13 13 0 1 0 9 22A11 11 0 0 1 20 3z" fill="url(#lg)" />
+    <svg viewBox={MARK_VIEWBOX} className="logo__mark" aria-hidden="true">
+      <path className="logo__moon" d={MOON_D} />
+      <path className="logo__roof" d={ROOF_D} />
+      <rect className="logo__roof-fill" {...CHIMNEY} />
+      <g className="logo__window">
+        {WINDOW_PANES.map((p) => (
+          <rect key={`${p.x}-${p.y}`} {...p} width={PANE_SIZE} height={PANE_SIZE} rx="2" />
+        ))}
+      </g>
     </svg>
   );
 }
 
-export function Logo({ href = "/", gradient = false }: { href?: string; gradient?: boolean }) {
+/* "LUNA" is drawn as strokes (its A has no crossbar, like the artwork); "DIGITAL" is set in Montserrat. */
+export function Wordmark() {
+  return (
+    <span className="logo__word">
+      <svg viewBox={WORD_VIEWBOX} aria-hidden="true">
+        <defs>
+          <clipPath id="luna-cap">
+            <rect {...LUNA_CLIP} />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#luna-cap)" className="logo__luna">
+          {LUNA_D.map((d) => <path key={d} d={d} />)}
+        </g>
+        <text x="368" y="914" textLength="527" lengthAdjust="spacing" className="logo__digital">DIGITAL</text>
+      </svg>
+    </span>
+  );
+}
+
+export function Logo({ href = "/" }: { href?: string; gradient?: boolean }) {
   return (
     <Link href={href} className="logo" aria-label="Luna Digital home">
-      <LogoMark gradient={gradient} />
-      <span>Luna Digital</span>
+      <LogoMark />
+      <Wordmark />
     </Link>
   );
 }

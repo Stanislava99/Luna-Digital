@@ -97,7 +97,7 @@ export function Work() {
                 <div className="project__title"><h3>{t(DEMOS[p.type].title)}</h3><span className="pill">{t("from {price}", { price: money.format(p.price) })}</span></div>
                 <p>{t(p.desc)}</p>
               </div>
-              <button type="button" className="project__open" aria-haspopup="dialog">{t("Try it & see price")} <span aria-hidden="true">→</span></button>
+              <button type="button" className="project__open" aria-haspopup="dialog">{t("Try it & see price")}</button>
             </Reveal>
           ))}
         </div>

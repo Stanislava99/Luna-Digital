@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/I18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { LogoMark } from "@/components/Logo";
+import { LogoMark, Wordmark } from "@/components/Logo";
 
 const LINKS = [
   { href: "#story", label: "Our work" },
@@ -58,7 +58,7 @@ export function Nav() {
         <div className="nav__inner">
           <a href="#top" className="logo" aria-label={t("Luna Digital home")}>
             <LogoMark />
-            <span>Luna Digital</span>
+            <Wordmark />
           </a>
           <nav className={`nav__links${open ? " is-open" : ""}`} id="navLinks" aria-label={t("Main")}>
             {LINKS.map((l) => (
