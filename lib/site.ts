@@ -2,6 +2,8 @@
 export const SITE_URL = "https://lunadigital.pro";
 export const CONTACT_EMAIL = "contact@lunadigital.pro";
 export const FORM_ENDPOINT = "/api/contact";
+export const INSTAGRAM_URL = "https://www.instagram.com/lunadigital.pro/";
+export const GOOGLE_REVIEWS_URL = "https://share.google/4o0rEVf872xJvWtA8";
 
 /** Founding client offer: change `taken` when a spot is filled (0–5). */
 export const FOUNDING = { total: 5, taken: 3 };

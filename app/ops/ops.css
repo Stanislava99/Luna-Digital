@@ -1,0 +1,26 @@
+:root { color-scheme: dark; --bg: #0b1020; --card: #141a2e; --line: #253050; --text: #eef1f8; --muted: #8e98b3; --ok: #22c55e; --warn: #f0b143; --down: #ef4444; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; }
+.ops { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+.ops__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+.ops__head h1 { margin: 0; font-size: 1.6rem; }
+.ops__head p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.ops__sum { margin: 0 !important; padding: 8px 16px; border-radius: 999px; font-weight: 600; color: #0b1020 !important; }
+.ops__sum--ok { background: var(--ok); } .ops__sum--warn { background: var(--warn); } .ops__sum--down { background: var(--down); }
+.ops__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.card--ok { border-left-color: var(--ok); } .card--warn { border-left-color: var(--warn); } .card--down { border-left-color: var(--down); }
+.card__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card h2 { margin: 0; font-size: 1.1rem; }
+.badge { font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--line); }
+.badge--ok { color: var(--ok); } .badge--warn { color: var(--warn); } .badge--down { color: #fff; background: var(--down); }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .88rem; }
+dt { color: var(--muted); } dd { margin: 0; min-width: 0; }
+.card__msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card__notes { margin: 0; padding-left: 18px; font-size: .85rem; color: var(--warn); }
+.card__links { display: flex; flex-wrap: wrap; gap: 6px; }
+.card__links a { font-size: .8rem; text-decoration: none; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); }
+.card__links a:hover { background: var(--line); }
+.ops__general { margin-top: 32px; }
+.ops__general h2 { font-size: 1rem; color: var(--muted); font-weight: 600; }

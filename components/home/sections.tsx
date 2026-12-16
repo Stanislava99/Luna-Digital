@@ -6,10 +6,18 @@ import { Reveal } from "@/components/Reveal";
 import { Rich } from "@/components/Rich";
 import { getI18n } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
-import { CONTACT_EMAIL, FOUNDING, unsplash } from "@/lib/site";
+import { CONTACT_EMAIL, FOUNDING, GOOGLE_REVIEWS_URL, INSTAGRAM_URL, unsplash } from "@/lib/site";
 import { ClaimFoundingButton, FoundingSpots } from "./FoundingCard";
 import { MoonBadge } from "./MoonBadge";
+import { Slider } from "./Slider";
 import { MARK_VIEWBOX, MOON_D } from "@/lib/brand";
+
+/* Real Google reviews, quoted as the clients wrote them. */
+const REVIEWS = [
+  { by: "Frosina Lazova", quote: "I can not recommend this company enough. They took my vision for a rental property website and turned it into a reality that far exceeded my expectations. The site is sleek, incredibly user friendly, and perfectly optimized for mobile which is crucial for my tenants. Since launching, I’ve received so many compliments from current and prospective renters on how professional the site looks. If you need a website for your rentals, look no further. They are the best in the business!" },
+  { by: "Kaja Lazova", quote: "Luna Digital's team did our website and i can say without a doubt that they did an amazing job! They were very easy to communicate with, open for suggestions and the best features on the website were their own idea and initiative. I would do 100 websites with them if i need to! Highly recommended." },
+  { by: "Suanita Hasovic", quote: "Sajt je vrhunski. Sve pohvale. Preporucujemo od srca" },
+];
 
 const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10" /></svg>;
 
@@ -136,16 +144,19 @@ export function PlannerPromo({ locale }: { locale: Locale }) {
 export function Story({ locale }: { locale: Locale }) {
   const { t, href } = getI18n(locale);
   const site = "https://seaandskivillas.com/";
+  const zlatar = "https://www.zlatarskaidila.com/";
   /* eslint-disable @next/next/no-img-element */
   return (
     <section className="section" id="story">
       <div className="container">
         <Reveal as="header" className="section__head">
-          <p className="eyebrow">{t("Success story")}</p>
-          <h2><Rich text={t("Built by Luna: <em>Sea & Ski Villas</em>")} /></h2>
-          <p className="section__sub">{t("A real direct-booking website we designed and built for a host with two holiday houses.")}</p>
+          <p className="eyebrow">{t("Our work")}</p>
+          <h2>{t("Built by Luna")}</h2>
+          <p className="section__sub">{t("Real direct-booking websites we designed and built for holiday hosts.")}</p>
         </Reveal>
-        <Reveal className="story">
+        <Reveal>
+        <Slider label={t("Built by Luna")}>
+        <div className="story">
           <a className="story__visual" href={site} target="_blank" rel="noopener" aria-label={t("Open seaandskivillas.com in a new tab")}>
             <span className="story__live"><span className="story__dot"></span>{t("Live website")}</span>
             <div className="story__browser">
@@ -161,6 +172,7 @@ export function Story({ locale }: { locale: Locale }) {
             </div>
           </a>
           <div className="story__copy">
+            <h3 className="story__name">Sea &amp; Ski Villas</h3>
             <p className="story__lead">{t("Two private holiday houses, one host: a ski chalet in Bansko, Bulgaria, and a beach house near Thessaloniki, Greece. Guests book directly with the host and pay 10% less than on booking platforms.")}</p>
             <h3 className="story__h">{t("What we built")}</h3>
             <ul className="checks">
@@ -179,6 +191,63 @@ export function Story({ locale }: { locale: Locale }) {
               <a href={site} target="_blank" rel="noopener" className="btn btn--primary">{t("Visit the live site")}{" "}<span aria-hidden="true">↗</span></a>
               <Link href={href("/builder")} className="btn btn--ghost">{t("Plan a site like this")}</Link>
             </div>
+          </div>
+        </div>
+        <div className="story">
+          <a className="story__visual" href={zlatar} target="_blank" rel="noopener" aria-label={t("Open zlatarskaidila.com in a new tab")}>
+            <span className="story__live"><span className="story__dot"></span>{t("Live website")}</span>
+            <div className="story__browser">
+              <div className="sc-bar"><i></i><i></i><i></i><span>🔒 zlatarskaidila.com</span></div>
+              <div className="story__split">
+                <img className="story__img" src="https://www.zlatarskaidila.com/_next/image?url=%2Fimages%2Foutside_house_1.jpg&w=1080&q=75" alt={t("Three A-frame chalets on mount Zlatar")} loading="lazy" />
+                <div className="story__logo"><b>ZLATARSKA IDILA</b><small>{t("Three A-frame chalets on mount Zlatar")}</small></div>
+                <div className="story__cap story__cap--l"><small>{t("ZLATAR · SERBIA")}</small><b>9.6 / 10</b></div>
+              </div>
+            </div>
+          </a>
+          <div className="story__copy">
+            <h3 className="story__name">Zlatarska Idila</h3>
+            <p className="story__lead">{t("Three A-frame chalets in the forest on mount Zlatar, above Nova Varoš in Serbia. Guests pick their dates, see the price and send a booking request straight to the hosts.")}</p>
+            <h3 className="story__h">{t("What we built")}</h3>
+            <ul className="checks">
+              <li>{t("A site in two languages: Serbian and English")}</li>
+              <li>{t("A calendar that shows the price for the chosen dates and guests")}</li>
+              <li>{t("Booking requests the hosts confirm with one click from their email")}</li>
+              <li>{t("A page for each chalet, a photo gallery and things to do nearby")}</li>
+              <li>{t("Guest reviews and the 9.6 Booking.com score up front")}</li>
+            </ul>
+            <div className="story__facts">
+              <div><b>3</b><span>{t("chalets")}</span></div>
+              <div><b>2</b><span>{t("languages")}</span></div>
+              <div><b>9.6</b><span>{t("guest score")}</span></div>
+            </div>
+            <div className="story__ctas">
+              <a href={zlatar} target="_blank" rel="noopener" className="btn btn--primary">{t("Visit the live site")}{" "}<span aria-hidden="true">↗</span></a>
+              <Link href={href("/builder")} className="btn btn--ghost">{t("Plan a site like this")}</Link>
+            </div>
+          </div>
+        </div>
+        </Slider>
+        </Reveal>
+        <Reveal className="reviews">
+          <div className="reviews__head">
+            <a className="reviews__score" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
+              <b>5.0</b><span className="reviews__stars" aria-hidden="true">★★★★★</span>
+              <span>{t("Google reviews")}</span>
+            </a>
+            <div className="reviews__links">
+              <a className="btn btn--ghost" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">{t("All reviews on Google")}{" "}<span aria-hidden="true">↗</span></a>
+              <a className="btn btn--ghost" href={INSTAGRAM_URL} target="_blank" rel="noopener">{t("Follow us on Instagram")}{" "}<span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div className="reviews__list">
+            {REVIEWS.map((r) => (
+              <figure className="review" key={r.by}>
+                <span className="reviews__stars" role="img" aria-label={t("5 out of 5 stars")}>★★★★★</span>
+                <blockquote>{r.quote}</blockquote>
+                <figcaption>{r.by}</figcaption>
+              </figure>
+            ))}
           </div>
         </Reveal>
       </div>
@@ -296,7 +365,6 @@ export function Founding({ locale }: { locale: Locale }) {
             </aside>
           </div>
         </Reveal>
-        {/* REAL CLIENT REVIEWS: add Frosina's review here (only once approved) */}
       </div>
     </section>
   );
@@ -323,7 +391,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </nav>
       </div>
       <div className="container footer__bottom">
-        <span>© {new Date().getFullYear()} Luna Digital · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></span>
+        <span>© {new Date().getFullYear()} Luna Digital · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram</a> · <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">Google</a></span>
         <a href="#top" className="to-top">{t("Back to top ↑")}</a>
       </div>
     </footer>
