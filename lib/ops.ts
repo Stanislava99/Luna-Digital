@@ -3,43 +3,46 @@ import { GOOGLE_REVIEWS_URL, INSTAGRAM_URL } from "./site";
 
 const VERCEL = "https://vercel.com/stanislavailievska-3729s-projects";
 const TEAM_ID = "team_F2HyGja5A39dwTuYz2c4hO41";
+/* Zlatarska Idila lives on a second Vercel account, read with its own token */
+const ZLATAR_VERCEL = "https://vercel.com/luna-digital3";
+const ZLATAR = { project: "zlatarska-idila-test", team: "team_DRS8mhFRJ4d5utHtvHKrjx9b", tokenEnv: "VERCEL_TOKEN_ZLATARSKA" };
 
 type Link = [label: string, url: string];
 export type Project = {
   name: string;
   /** Checked on every page load. */
   url?: string;
-  /** Vercel project on our team: latest production deploy and failed builds. */
-  vercel?: string;
+  /** Vercel project: latest production deploy and failed builds. Defaults to our team and VERCEL_TOKEN. */
+  vercel?: { project: string; team?: string; tokenEnv?: string };
   links: Link[];
 };
 
-const vercelLinks = (p: string): Link[] => [
-  ["Vercel", `${VERCEL}/${p}`],
-  ["Deployments", `${VERCEL}/${p}/deployments`],
-  ["Logs", `${VERCEL}/${p}/logs`],
-  ["Analytics", `${VERCEL}/${p}/analytics`],
-  ["Speed", `${VERCEL}/${p}/speed-insights`],
+const vercelLinks = (p: string, base = VERCEL): Link[] => [
+  ["Vercel", `${base}/${p}`],
+  ["Deployments", `${base}/${p}/deployments`],
+  ["Logs", `${base}/${p}/logs`],
+  ["Analytics", `${base}/${p}/analytics`],
+  ["Speed", `${base}/${p}/speed-insights`],
 ];
 
 export const PROJECTS: Project[] = [
   {
-    name: "Luna Digital", url: "https://lunadigital.pro", vercel: "luna-digital",
+    name: "Luna Digital", url: "https://lunadigital.pro", vercel: { project: "luna-digital" },
     links: [["Site", "https://lunadigital.pro"], ...vercelLinks("luna-digital"), ["GitHub", "https://github.com/Stanislava99/Luna-Digital"]],
   },
   {
-    name: "Sea & Ski Villas", url: "https://seaandskivillas.com", vercel: "sea-and-ski-prod",
+    name: "Sea & Ski Villas", url: "https://seaandskivillas.com", vercel: { project: "sea-and-ski-prod" },
     links: [["Site", "https://seaandskivillas.com"], ["Admin", "https://seaandskivillas.com/admin"], ...vercelLinks("sea-and-ski-prod"),
       ["GitHub", "https://github.com/Stanislava99/Peak-Palm"], ["Stripe", "https://dashboard.stripe.com"]],
   },
   {
-    name: "Sea & Ski (test)", vercel: "sea-and-ski-test",
+    name: "Sea & Ski (test)", vercel: { project: "sea-and-ski-test" },
     links: [...vercelLinks("sea-and-ski-test"), ["GitHub", "https://github.com/Stanislava99/Peak-Palm/pulls"]],
   },
   {
-    // shortcut: on another Vercel team our token can't read, so only the site check; add its team id to get deploys
-    name: "Zlatarska Idila", url: "https://www.zlatarskaidila.com",
-    links: [["Site", "https://www.zlatarskaidila.com"], ["English", "https://www.zlatarskaidila.com/en"], ["GitHub", "https://github.com/Luna-Digital-Pro/demos"]],
+    name: "Zlatarska Idila", url: "https://www.zlatarskaidila.com", vercel: ZLATAR,
+    links: [["Site", "https://www.zlatarskaidila.com"], ["English", "https://www.zlatarskaidila.com/en"], ...vercelLinks(ZLATAR.project, ZLATAR_VERCEL),
+      ["GitHub", "https://github.com/Luna-Digital-Pro/demos"]],
   },
 ];
 
@@ -48,6 +51,7 @@ export const GENERAL_LINKS: Link[] = [
   ["Instagram", INSTAGRAM_URL],
   ["Search Console", "https://search.google.com/search-console"],
   ["Vercel team", VERCEL],
+  ["Vercel (Zlatarska)", ZLATAR_VERCEL],
   ["GitHub", "https://github.com/Stanislava99"],
   ["GitHub org", "https://github.com/Luna-Digital-Pro"],
 ];
@@ -73,11 +77,12 @@ async function checkSite(url: string): Promise<SiteCheck> {
 
 type VercelDeploy = { state?: string; readyState?: string; created: number; url: string; inspectorUrl: string; meta?: Record<string, string> };
 
-async function checkDeploys(project: string): Promise<DeployCheck> {
-  const token = process.env.VERCEL_TOKEN;
-  if (!token) return { error: "VERCEL_TOKEN not set" };
+async function checkDeploys({ project, team = TEAM_ID, tokenEnv = "VERCEL_TOKEN" }: NonNullable<Project["vercel"]>): Promise<DeployCheck> {
+  // A project with its own token falls back to VERCEL_TOKEN, in case one token can read both accounts
+  const token = process.env[tokenEnv] || process.env.VERCEL_TOKEN;
+  if (!token) return { error: `${tokenEnv} not set` };
   try {
-    const res = await fetch(`https://api.vercel.com/v6/deployments?projectId=${project}&teamId=${TEAM_ID}&target=production&limit=20`, {
+    const res = await fetch(`https://api.vercel.com/v6/deployments?projectId=${project}&teamId=${team}&target=production&limit=20`, {
       headers: { Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) return { error: `Vercel API ${res.status}` };
