@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mount Log Cabin · Маврово, 500 m од ски центарот</title>
+<meta name="description" content="Дрвена кабина во Маврово со поглед кон езерото, на 500 m од ски центарот. Слободни термини, цени и директна резервација.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/demo/_kit/kit.css">
+<style>
+:root{
+  --navy:#132a4e; --navy-2:#1d3a66; --blue:#1f5fd6; --ice:#eaf4fc; --sky:#87c8fe;
+  --ink:#132a4e; --ink-2:#44597a; --muted:#7d8ba1; --line:#dbe5f0; --cream:#dcebfa;
+  --serif:'Montserrat',system-ui,sans-serif; --sans:'Montserrat',system-ui,sans-serif;
+  --s:100vw; --fs:calc(var(--s)*.125);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:600 14px/1 var(--sans);padding:15px 24px;cursor:pointer;text-decoration:none;letter-spacing:.02em;transition:background .2s,transform .15s cubic-bezier(.23,1,.32,1)}
+.btn:hover{background:#174fb8}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--navy)}
+.btn.dark:hover{background:var(--navy-2)}
+.link{background:none;border:0;font:500 14px var(--sans);color:var(--ink-2);text-decoration:underline;cursor:pointer}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px clamp(18px,4vw,60px);transition:background .3s,box-shadow .3s,padding .3s}
+.nav.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(19,42,78,.08);padding-top:10px;padding-bottom:10px}
+.nl,.nr{display:flex;align-items:center;gap:clamp(18px,3vw,44px);font-size:14px;font-weight:500}
+.nr{justify-content:flex-end}
+.nl a,.nr>a:not(.btn){text-decoration:none;color:var(--navy)}
+.nl a:hover,.nr>a:not(.btn):hover{color:var(--blue)}
+.logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--navy)}
+.logo svg{width:44px;height:58px;transition:width .3s,height .3s}
+.nav.solid .logo svg{width:34px;height:44px}
+.logo b{font-size:11px;letter-spacing:.2em;font-weight:700;margin-top:4px;white-space:nowrap}
+.logo small{font-size:8px;letter-spacing:.42em;font-weight:600;opacity:.7}
+/* white over the deep-blue sky until the nav turns solid */
+.nav:not(.solid) .logo,.nav:not(.solid) .nl a,.nav:not(.solid) .nr>a:not(.btn){color:#fff;text-shadow:0 1px 12px rgba(10,30,70,.35)}
+.lang{display:flex;background:rgba(255,255,255,.6);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:600 12px var(--sans);color:var(--navy);padding:7px 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--navy);color:#fff}
+.nr .btn{padding:11px 18px;font-size:13px}
+
+/* ---------- hero: photo, headline behind the ridge, cut-out ridge, headline in front ---------- */
+.hero{position:relative;height:calc(var(--s)*.62);min-height:620px;overflow:hidden;background:linear-gradient(#2278d6,#3f8ee0)}
+.hero .bg,.hero .front{position:absolute;left:50%;width:var(--s);max-width:none;transform:translateX(-50%);top:calc(var(--s)*.08);pointer-events:none}
+.hero .front{z-index:2}
+.hero .bg,.hero .front{-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
+.hero h1{font-weight:900;color:#fff;text-transform:uppercase;line-height:.8;letter-spacing:-.02em;font-size:var(--fs)}
+.hero h1 span{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.hero .l1{z-index:1;top:calc(var(--s)*.258 - var(--fs)*.8);text-shadow:0 4px 30px rgba(20,60,120,.18)}
+.hero .l2{z-index:3;top:calc(var(--s)*.262);padding-left:18%;text-shadow:0 6px 40px rgba(5,15,35,.35)}
+.bar{position:absolute;z-index:5;left:50%;top:calc(var(--s)*.41);transform:translateX(-50%);width:min(900px,calc(100% - 40px));display:flex;align-items:center;gap:6px;padding:12px 12px 12px 26px;border-radius:22px;background:rgba(19,42,78,.55);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.16);color:#fff;box-shadow:0 30px 60px rgba(5,15,35,.25)}
+.bar .lbl{font-weight:800;font-size:13px;line-height:1.1;letter-spacing:.06em;text-transform:uppercase;padding-right:22px;margin-right:6px;border-right:1px solid rgba(255,255,255,.25)}
+.bar .lbl b{display:block;font-size:19px;letter-spacing:.02em}
+.field{flex:1;text-align:left;background:none;border:0;color:#fff;font:inherit;padding:10px 12px;border-radius:14px;cursor:pointer;transition:background .15s;min-width:0}
+.field:hover,.field.act{background:rgba(255,255,255,.1)}
+.field span{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.field span svg{width:13px;height:13px}
+.field strong{display:block;font-size:14.5px;font-weight:600;margin-top:5px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gwrap{position:relative;flex:1.15;min-width:0}
+.bar .btn{padding:16px 22px;white-space:nowrap}
+.snow{position:absolute;z-index:4;left:0;right:0;bottom:-1px;width:100%;height:max(8.4vw,72px);pointer-events:none}
+.flake{position:absolute;color:var(--navy);opacity:.75;pointer-events:none}
+
+/* ---------- photo strip ---------- */
+.strip{padding:70px 0 40px;position:relative;overflow-x:clip}
+.strip .row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,22px)}
+/* coverflow: every photo is placed by JS with a transform, so a step slides them all into their new slot */
+.stage{--w:clamp(180px,min(22vw,calc((100vw - 170px) / 3.8)),320px);position:relative;flex:none;width:calc(var(--w)*3.8);height:calc(var(--w)*1.3);touch-action:pan-y;cursor:grab}
+.stage figure{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:4/5;margin:calc(var(--w)*-.625) 0 0 calc(var(--w)*-.5);border-radius:44px;overflow:hidden;box-shadow:0 22px 50px rgba(19,42,78,.18);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .65s ease;will-change:transform}
+.stage figure img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+@media (prefers-reduced-motion:reduce){.stage figure{transition:opacity .2s}}
+.arrow{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--blue);background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.arrow.fill{background:var(--blue);color:#fff}
+.arrow:hover{background:var(--blue);color:#fff}
+.arrow svg{width:18px;height:18px}
+
+/* ---------- headings ---------- */
+.kick{display:block;text-align:center;color:var(--muted);font-size:clamp(17px,1.6vw,21px);font-weight:500}
+h2{font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.15;letter-spacing:-.02em;text-align:center;color:var(--navy)}
+h2 em{font-style:normal;color:var(--blue)}
+.intro{max-width:640px;margin:16px auto 0;text-align:center;color:var(--ink-2);font-size:15.5px}
+
+/* ---------- experience cards ---------- */
+.exp{padding:70px 0 90px;position:relative}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.card{background:#fff;border-radius:34px;padding:22px 10px 10px;box-shadow:0 18px 50px rgba(19,42,78,.1);text-align:center}
+.card h3{font-size:14.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.card p{font-size:13px;color:var(--muted);margin-bottom:16px;padding:0 10px;min-height:42px}
+.card .ph{border-radius:26px;overflow:hidden;aspect-ratio:4/5}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.card:hover .ph img{transform:scale(1.04)}
+
+/* ---------- cabin ---------- */
+.cabin{padding:40px 0 100px;position:relative}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px;margin-top:46px}
+.mosaic figure{border-radius:30px;overflow:hidden;position:relative}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.facts span{display:inline-flex;align-items:center;gap:8px;background:var(--ice);border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.facts svg{width:16px;height:16px;color:var(--blue)}
+
+/* ---------- booking ---------- */
+.booking{background:var(--ice);padding:100px 0;position:relative}
+.book{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;margin-top:46px;align-items:start}
+.cal,.sum{background:#fff;border-radius:34px;padding:30px;box-shadow:0 18px 50px rgba(19,42,78,.08)}
+.cal h3,.sum h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.cal h3{margin-bottom:16px}
+.mo h4{font-weight:700;font-size:17px}
+.sum .ph{border-radius:24px;overflow:hidden;aspect-ratio:16/10;margin-bottom:18px}
+.sum .ph img{width:100%;height:100%;object-fit:cover}
+.sum .sub{color:var(--muted);font-size:13.5px;margin:4px 0 14px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.ln.z b{color:#178a55}
+.ln.t{border:0;font-size:18px;font-weight:700;padding-top:14px}
+.save{margin-top:10px;background:#e6f6ee;color:#14603d;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.5}
+.save.warn{background:#fff1e2;color:#8a4b0c}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.req{display:grid;gap:12px;margin-top:20px}
+.req label span{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.req input,.req textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);background:#fbfdff;transition:border-color .15s,box-shadow .15s}
+.req input:focus,.req textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,95,214,.15)}
+.req textarea{min-height:80px;resize:vertical}
+.req .btn{justify-content:center;padding:16px}
+.or{text-align:center;font-size:13px;color:var(--muted)}
+.sent{display:none;background:#e6f6ee;color:#14603d;border-radius:16px;padding:14px;font-size:14px}
+.sent.on{display:block}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+
+/* ---------- closing banner ---------- */
+.banner{position:relative;height:clamp(380px,46vw,640px);overflow:hidden;display:flex;align-items:flex-end;background:#cfdcea}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#fff 0%,rgba(255,255,255,0) 22%,rgba(19,42,78,0) 55%,rgba(19,42,78,.75) 100%)}
+.banner p{position:relative;z-index:2;width:100%;padding:0 4vw 5vw;font-weight:900;color:#fff;text-transform:uppercase;font-size:clamp(34px,6.6vw,104px);line-height:.9;letter-spacing:-.02em}
+.banner p span{display:block}
+.banner p span+span{padding-left:12vw}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy);color:#d7e2f2;padding:70px 0 76px}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:30px;align-items:start}
+footer .logo{color:#fff;align-items:flex-start}
+footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8fa6c8;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.ig{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#fff}
+.ig i{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center}
+.ig svg{width:20px;height:20px}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:50px;padding-top:22px;font-size:12.5px;color:#8fa6c8;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo{position:fixed;z-index:50;right:16px;bottom:16px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;text-decoration:none;padding:9px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+
+/* modal and picker colours */
+.sheet h3{font-weight:700}
+.gpop{bottom:auto;top:calc(100% + 14px)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .nl{display:none}
+  .nav{grid-template-columns:auto 1fr;gap:12px}
+  .nav .logo{grid-column:1;align-items:flex-start}
+  .nr{grid-column:2}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .book{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  /* the photo is drawn wider than the screen so the peaks stay big; text sizes stop following it */
+  :root{--s:215vw;--fs:17.5vw}
+  .nr .btn,.nr>a:not(.btn){display:none}
+  .nav{padding-left:16px;padding-right:16px}
+  .hero{height:auto;min-height:0;padding-top:calc(var(--s)*.4);padding-bottom:70px}
+  .hero .l1{top:calc(var(--s)*.232 - var(--fs)*.8)}
+  .hero .l2{padding-left:0;top:calc(var(--s)*.238)}
+  .bar{position:relative;left:auto;top:auto;transform:none;margin:0 auto;width:calc(100% - 28px);display:grid;grid-template-columns:1fr 1fr;padding:12px;gap:4px}
+  .bar .lbl{grid-column:1/-1;border:0;padding:4px 10px 6px}
+  .bar .lbl b{display:inline;font-size:15px}
+  .gwrap{grid-column:1/-1}
+  .bar .btn{grid-column:1/-1;justify-content:center}
+  .snow{height:74px}
+  .strip{overflow:hidden}
+  .strip .row{position:relative}
+  .stage{--w:56vw;width:100vw}
+  .stage figure{border-radius:30px}
+  .strip .arrow{position:absolute;z-index:20;top:50%;margin-top:-18px}
+  .strip .arrow[data-s="-1"]{left:12px}.strip .arrow[data-s="1"]{right:12px}
+  .arrow{width:36px;height:36px}
+  .strip{padding-top:40px}
+  .cards{grid-template-columns:1fr 1fr;gap:12px}
+  .card{border-radius:26px;padding:16px 6px 6px}
+  .card p{display:none}
+  .card .ph{border-radius:20px}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:280px 170px 170px}
+  .mosaic figure:first-child{grid-column:span 2;grid-row:auto}
+  .cal,.sum{padding:20px 16px;border-radius:26px}
+  .booking{padding:70px 0}
+  .fgrid{grid-template-columns:1fr}
+  .flake{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav class="nav" id="nav">
+  <div class="nl">
+    <a href="#kabina" data-en="The cabin">Кабината</a>
+    <a href="#iskustvo" data-en="Experience">Искуство</a>
+  </div>
+  <a class="logo" href="#top" aria-label="Mount Log Cabin">
+    <svg viewBox="0 0 44 58" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 56V22a18 18 0 0 1 36 0v34z"/><path d="M8 46l10-15 5 7 4-5 9 13"/><path d="M15 50v-5l5-4 5 4v5z" fill="currentColor" stroke="none"/><circle cx="31" cy="17" r="3"/><path d="M31 10v2M31 22v2M24 17h2M36 17h2"/></svg>
+    <b>MOUNT LOG CABIN</b><small>MAVROVO</small>
+  </a>
+  <div class="nr">
+    <a href="#rezervacija" data-en="Prices">Цени</a>
+    <div class="lang"><button class="on" data-l="sr">МК</button><button data-l="en">EN</button></div>
+    <a class="btn dark" href="#rezervacija" data-en="Book now">Резервирај</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="bg" src="/demo/mount-log-cabin/photos/hero.webp" alt="Снежни врвови над Мавровското Езеро" fetchpriority="high">
+  <h1><span class="l1" data-en="Mavrovo">Маврово</span><span class="l2" data-en="awaits">те чека</span></h1>
+  <img class="front" src="/demo/mount-log-cabin/photos/hero-front.webp" alt="">
+
+  <div class="bar">
+    <div class="lbl"><span data-en="Book">Резервирај</span> <b data-en="direct">директно</b></div>
+    <button class="field" type="button" data-open="dates"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-en="Check-in">Пристигнување</span></span><strong id="hA"></strong></button>
+    <button class="field" type="button" data-open="dates"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-en="Check-out">Заминување</span></span><strong id="hB"></strong></button>
+    <div class="gwrap">
+      <button class="field" type="button" id="gBtn" style="width:100%"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg><span data-en="Guests">Гости</span></span><strong id="hG"></strong></button>
+      <div class="gpop" id="gpop">
+        <div class="grow"><div><b data-en="Adults">Возрасни</b><small data-en="13 years and older">13 и повеќе години</small></div><div class="step"><button type="button" data-k="ad" data-s="-1" aria-label="−">−</button><output id="oAd"></output><button type="button" data-k="ad" data-s="1" aria-label="+">+</button></div></div>
+        <div class="grow"><div><b data-en="Children">Деца</b><small data-en="Up to 12 years">До 12 години</small></div><div class="step"><button type="button" data-k="ch" data-s="-1" aria-label="−">−</button><output id="oCh"></output><button type="button" data-k="ch" data-s="1" aria-label="+">+</button></div></div>
+        <p class="note2" data-en="The cabin takes up to 6 guests.">Кабината прима до 6 гости.</p>
+        <button type="button" class="btn dark" id="gDone" data-en="Done">Готово</button>
+      </div>
+    </div>
+    <a class="btn" href="#rezervacija"><span data-en="Check price">Провери цена</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <svg class="snow" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <!-- fractal noise pushes the smooth drift outlines around, giving a torn, grainy snow edge -->
+      <filter id="tear" x="-5%" y="-60%" width="110%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.075" numOctaves="5" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="tearShade" x="-5%" y="-80%" width="110%" height="260%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.075" numOctaves="5" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="7"/>
+      </filter>
+    </defs>
+    <path filter="url(#tear)" fill="#cfe0f1" opacity=".75" d="M-40 46C110 18 250 62 400 36S650 10 790 40 1010 64 1160 32 1350 20 1480 42V150H-40Z"/>
+    <path filter="url(#tearShade)" fill="#0d1f3c" opacity=".28" transform="translate(0 -5)" d="M-40 74C100 44 230 86 350 62S570 34 710 64 930 90 1070 56 1310 44 1480 70V150H-40Z"/>
+    <path filter="url(#tear)" fill="#fff" d="M-40 74C100 44 230 86 350 62S570 34 710 64 930 90 1070 56 1310 44 1480 70V150H-40Z"/>
+    <rect x="-40" y="104" width="1520" height="20" fill="#fff"/>
+  </svg>
+</header>
+
+<div class="modal" id="dModal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="sheet-h">
+      <div><h3 id="dTitle"></h3><p id="dSub"></p></div>
+      <button class="x" type="button" data-close aria-label="Затвори">×</button>
+    </div>
+    <div id="calM"></div>
+    <div class="sheet-f">
+      <button type="button" class="link" id="dClear" data-en="Clear dates">Избриши датуми</button>
+      <button type="button" class="btn dark" data-close data-en="Confirm">Потврди</button>
+    </div>
+  </div>
+</div>
+
+<section class="strip" aria-label="Фотографии">
+  <svg class="flake" style="left:3%;top:20px;width:90px" viewBox="0 0 100 160" fill="none" stroke="#9fb7c9" stroke-width="2"><path d="M50 158V20"/><path d="M50 40c-14-6-26-4-38 4M50 40c14-6 26-4 38 4M50 64c-16-6-30-2-42 8M50 64c16-6 30-2 42 8M50 90c-16-4-28 2-38 12M50 90c16-4 28 2 38 12M50 116c-12-2-22 4-30 12M50 116c12-2 22 4 30 12"/></svg>
+  <div class="row" id="strip">
+    <button class="arrow" type="button" data-s="-1" aria-label="Претходна"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="stage" id="stage"></div>
+    <button class="arrow fill" type="button" data-s="1" aria-label="Следна"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<section class="exp" id="iskustvo">
+  <svg class="flake" style="right:8%;top:40px;width:60px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M30 2v56M5.8 16l48.4 28M5.8 44l48.4-28M30 10l-5-5M30 10l5-5M30 50l-5 5M30 50l5 5"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick" data-en="Feel the mountain">Почувствувај ја планината</span>
+      <h2>Mount Log Cabin <em data-en="experience">искуство</em></h2>
+      <p class="intro" data-en="A log cabin with a glass wall facing Lake Mavrovo, 500 m from the ski centre. In winter: skiing and evenings by the fire. In summer: the lake, the forest and quiet.">Дрвена кабина со стаклен ѕид кон Мавровското Езеро, на 500 m од ски центарот. Зиме скијање и вечери покрај каминот, лете езеро, шума и тишина.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv"><h3 data-en="Ski centre 500 m">Ски центар 500 m</h3><p data-en="Walk to the lifts, no car or parking stress.">Пешки до жичарите, без возење и барање паркинг.</p><div class="ph"><img src="/demo/mount-log-cabin/photos/sneg.webp" alt="Снег пред прозорецот на кабината" loading="lazy"></div></article>
+      <article class="card rv"><h3 data-en="Stone fireplace">Камин од камен</h3><p data-en="A real fire after a day on the slopes.">Вистински оган после ден на снег.</p><div class="ph"><img src="/demo/mount-log-cabin/photos/trpezarija.webp" alt="Камин од камен и трпезарија" loading="lazy"></div></article>
+      <article class="card rv"><h3 data-en="Lake view">Поглед кон езерото</h3><p data-en="Floor-to-ceiling windows over Lake Mavrovo.">Прозорци од под до таван кон Мавровското Езеро.</p><div class="ph"><img src="/demo/mount-log-cabin/photos/dnevna-1.webp" alt="Дневна соба со поглед кон езерото" loading="lazy"></div></article>
+      <article class="card rv"><h3 data-en="Loft with a view">Поткровје</h3><p data-en="Wake up to the lake under the wooden beams.">Будење со поглед на езерото под дрвените греди.</p><div class="ph"><img src="/demo/mount-log-cabin/photos/potkrovje.webp" alt="Поткровје со поглед кон езерото" loading="lazy"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="cabin" id="kabina">
+  <svg class="flake" style="left:6%;top:0;width:70px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M30 2v56M5.8 16l48.4 28M5.8 44l48.4-28M30 10l-5-5M30 10l5-5M30 50l-5 5M30 50l5 5"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <h2>Mount Log Cabin <em data-en="Mavrovo">Маврово</em></h2>
+      <p class="intro" data-en="An open living space with a stone fireplace, dining table and kitchen, a bedroom, and a loft under the beams with a view of the lake. The whole cabin is yours.">Отворен дневен простор со камин од камен, трпезарија и кујна, спална соба и поткровје под гредите со поглед кон езерото. Целата кабина е само ваша.</p>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg><span data-en="Up to 6 guests">До 6 гости</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0C8 9 10 8 10 6"/><path d="M5 21h14"/></svg><span data-en="Fireplace">Камин</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-9 4 5 3-4 5 8z"/></svg><span data-en="500 m to the ski centre">500 m до ски центарот</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16c3-2 5-2 7 0s4 2 7 0 5-2 6 0"/><path d="M2 20c3-2 5-2 7 0s4 2 7 0 5-2 6 0"/></svg><span data-en="Lake view">Поглед кон езерото</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M9 13h6"/></svg><span data-en="Kitchen">Кујна</span></span>
+      </div>
+    </div>
+    <div class="mosaic rv">
+      <figure><img src="/demo/mount-log-cabin/photos/kamin.webp" alt="Камин и стаклен ѕид" loading="lazy"><figcaption data-en="Living room">Дневна соба</figcaption></figure>
+      <figure><img src="/demo/mount-log-cabin/photos/kujna.webp" alt="Кујна и галерија" loading="lazy"><figcaption data-en="Kitchen">Кујна</figcaption></figure>
+      <figure><img src="/demo/mount-log-cabin/photos/spalna.webp" alt="Спална соба" loading="lazy"><figcaption data-en="Bedroom">Спална соба</figcaption></figure>
+      <figure><img src="/demo/mount-log-cabin/photos/nadvor.webp" alt="Кабината однадвор" loading="lazy" style="filter:grayscale(1)"><figcaption data-en="The cabin">Кабината</figcaption></figure>
+      <figure><img src="/demo/mount-log-cabin/photos/bozik.webp" alt="Камин со новогодишна декорација" loading="lazy"><figcaption data-en="Winter evenings">Зимски вечери</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="rezervacija">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick" data-en="Prices and free dates">Цени и слободни термини</span>
+      <h2><span data-en="See the price,">Видете ја цената,</span> <em data-en="book directly">резервирајте директно</em></h2>
+      <p class="intro" data-en="No waiting for a reply in DMs: pick your dates, see the total straight away and send a request in one click.">Без чекање одговор во пораки: изберете датуми, веднаш ја гледате вкупната цена и праќате барање со еден клик.</p>
+    </div>
+    <div class="book">
+      <div class="cal rv">
+        <h3 data-en="Availability">Слободни термини</h3>
+        <div id="calS"></div>
+        <div class="cal-leg">
+          <span><i style="background:var(--ink)"></i><span data-en="Your stay">Вашиот престој</span></span>
+          <span><i style="background:var(--cream)"></i><span data-en="Nights">Ноќевања</span></span>
+          <span><i style="border:1px solid #c9d6e4"></i><span data-en="Booked">Зафатено</span></span>
+        </div>
+      </div>
+      <aside class="sum rv">
+        <div class="ph"><img id="sumImg" src="/demo/mount-log-cabin/photos/dnevna-2.webp" alt=""></div>
+        <h3 id="sumName">Mount Log Cabin</h3>
+        <p class="sub" id="sumSub"></p>
+        <div id="sumBody"></div>
+        <form class="req" id="req">
+          <label><span data-en="Name">Име и презиме</span><input name="ime" required autocomplete="name"></label>
+          <label><span data-en="Phone or Viber">Телефон или Viber</span><input name="tel" type="tel" required autocomplete="tel" inputmode="tel"></label>
+          <label><span data-en="Message (optional)">Порака (не е задолжително)</span><textarea name="poruka"></textarea></label>
+          <button class="btn" type="submit"><span data-en="Send booking request">Испрати барање за резервација</span></button>
+          <p class="or"><span data-en="or message us on">или пишете ни на</span> <a href="https://www.instagram.com/mount.log.cabin/" target="_blank" rel="noopener">Instagram</a></p>
+          <p class="sent" id="sent" role="status"></p>
+        </form>
+      </aside>
+    </div>
+    <p class="note" data-en="Prices on this demo are examples. Minimum stay 2 nights.">Цените на ова демо се пример. Минимален престој 2 ноќи.</p>
+  </div>
+</section>
+
+<section class="banner" aria-label="Маврово во зима">
+  <img src="/demo/mount-log-cabin/photos/zima.webp" alt="Снег покрај Мавровското Езеро" loading="lazy">
+  <p><span data-en="Ski more,">Скијај повеќе,</span><span data-en="worry less">грижи се помалку</span></p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top" aria-label="Mount Log Cabin">
+          <svg viewBox="0 0 44 58" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 56V22a18 18 0 0 1 36 0v34z"/><path d="M8 46l10-15 5 7 4-5 9 13"/><path d="M15 50v-5l5-4 5 4v5z" fill="currentColor" stroke="none"/><circle cx="31" cy="17" r="3"/><path d="M31 10v2M31 22v2M24 17h2M36 17h2"/></svg>
+          <b>MOUNT LOG CABIN</b><small>MAVROVO</small>
+        </a>
+        <p style="margin-top:16px;font-size:14px;max-width:260px" data-en="Log cabin in Mavrovo, 500 m from the ski centre.">Дрвена кабина во Маврово, на 500 m од ски центарот.</p>
+      </div>
+      <div>
+        <h4 data-en="Menu">Мени</h4>
+        <ul>
+          <li><a href="#kabina" data-en="The cabin">Кабината</a></li>
+          <li><a href="#iskustvo" data-en="Experience">Искуство</a></li>
+          <li><a href="#rezervacija" data-en="Prices and dates">Цени и термини</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Also ours">Исто наше</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/mount.house.mavrovo/" target="_blank" rel="noopener">Mount House Mavrovo</a></li>
+          <li><a href="https://maps.google.com/?q=Mavrovo+ski+centre" target="_blank" rel="noopener" data-en="Directions">Мапа и насоки</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Follow us">Следете не</h4>
+        <a class="ig" href="https://www.instagram.com/mount.log.cabin/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></i>mount.log.cabin</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Mount Log Cabin · Маврово</span>
+      <span data-en="Mountain photos: Makedonski biseri and Diego Delso, Wikimedia Commons, CC BY-SA 3.0">Фотографии од планината: Makedonski biseri и Diego Delso, Wikimedia Commons, CC BY-SA 3.0</span>
+    </div>
+  </div>
+</footer>
+
+<a class="demo" href="https://lunadigital.pro" target="_blank" rel="noopener">Demo · Luna Digital</a>
+
+<script src="/demo/_kit/kit.js"></script>
+<script>
+// kit's "sr" slot carries Macedonian here
+var MKD=['нед','пон','вто','сре','чет','пет','саб'],
+    MKS=['јан','фев','мар','апр','мај','јун','јул','авг','сеп','окт','ное','дек'],
+    MKM=['јануари','февруари','март','април','мај','јуни','јули','август','септември','октомври','ноември','декември'];
+LunaKit({
+  start:[2027,0,15], nights:3,
+  units:{c:{p:[110,140], max:6, seed:11, img:'/demo/mount-log-cabin/photos/dnevna-2.webp', sr:'Mount Log Cabin', en:'Mount Log Cabin'}},
+  maxGuests:6, maxCh:4,
+  text:{
+    sr:{wk:['Пон','Вто','Сре','Чет','Пет','Саб','Нед'], loc:'mk-MK',
+        // browsers often ship no Macedonian date names, so spell them out
+        date:function(d,o){var M=o.month==='long'?MKM:MKS;return (o.weekday?MKD[d.getDay()]+' ':'')+d.getDate()+' '+M[d.getMonth()]+(o.year?' '+d.getFullYear():'')},
+        month:function(d){return MKM[d.getMonth()]+' '+d.getFullYear()},
+        nights:function(n){return n+(n===1?' ноќ':' ноќи')},
+        ad:function(n){return n+(n===1?' возрасен':' возрасни')},
+        ch:function(n){return n+(n===1?' дете':' деца')},
+        pick:'Изберете датуми', pickA:'Изберете ден на пристигнување', pickB:'Изберете ден на заминување', add:'Додај датум',
+        wd:'работен ден', we:'викенд', extra:'Wi‑Fi и паркинг', incl:'вклучено', comm:'Провизија на платформа', tot:'Вкупно',
+        save:function(v){return 'Преку Booking околу €'+v+' би отишле на провизија. Овде целиот износ останува кај вас.'},
+        empty:'Изберете датуми на пристигнување и заминување за да ја видите цената.',
+        over:function(m){return 'Кабината прима најмногу '+m+' гости.'}},
+    en:{save:function(v){return 'Through Booking, about €'+v+' would go to commission. Here the full amount stays with you.'},
+        over:function(m){return 'The cabin takes up to '+m+' guests.'}}
+  }
+});
+
+(function(){
+  // photo strip: five pills around the current photo
+  var P=['dnevna-1','kamin','venec','potkrovje','trpezarija','skali','spalna','bozik','kujna','dnevna-2'],i=2;
+  var row=document.getElementById('strip'),stage=document.getElementById('stage'),n=P.length;
+  var figs=P.map(function(name,k){var f=document.createElement('figure'),im=new Image();
+    im.src='/demo/mount-log-cabin/photos/'+name+'.webp';im.alt='';im.draggable=false;f.appendChild(im);
+    f.addEventListener('click',function(){var d=off(k);if(d&&!swiped)go(d)});stage.appendChild(f);return f});
+  function off(k){var d=((k-i)%n+n)%n;return d>n/2?d-n:d}
+  // slot by distance from the centre: scale, x offset (in photo widths) and visibility
+  var S=[1,.74,.52,.4],X=[0,.94,1.62,2.1];
+  function draw(){var W=figs[0].offsetWidth;figs.forEach(function(f,k){var d=off(k),a=Math.min(Math.abs(d),3),sg=d<0?-1:1;
+    f.style.transform='translateX('+(sg*X[a]*W)+'px) scale('+S[a]+')';
+    f.style.opacity=a>2?0:1;f.style.zIndex=10-a;f.style.filter=a?'saturate(.85)':'none';
+    f.style.pointerEvents=a>2?'none':'auto';f.setAttribute('aria-hidden',a?'true':'false')})}
+  function go(d){i=(i+d+n)%n;draw()}
+  row.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.s)})});
+  // swipe / drag
+  var x0=null,swiped=false;
+  stage.addEventListener('pointerdown',function(e){x0=e.clientX});
+  addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){go(dx<0?1:-1);swiped=true;setTimeout(function(){swiped=false},0)}});
+  addEventListener('resize',draw);
+  draw();
+
+  // booking request: demo only, nothing is sent
+  var f=document.getElementById('req'),sent=document.getElementById('sent');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var en=document.documentElement.lang==='en',
+        name=f.ime.value.trim().split(' ')[0],
+        stay=document.getElementById('sumSub').textContent;
+    sent.textContent=en
+      ? 'Thank you, '+name+'! Your request ('+stay+') is on its way. We reply within a few hours. (Demo: nothing was actually sent.)'
+      : 'Ви благодариме, '+name+'! Барањето ('+stay+') е испратено. Ќе ви одговориме во рок од неколку часа. (Демо: ништо не е навистина испратено.)';
+    sent.classList.add('on');f.reset();
+  });
+})();
+</script>
+</body>
+</html>
