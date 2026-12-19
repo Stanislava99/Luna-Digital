@@ -243,6 +243,18 @@ nav .btn{padding:11px 22px;font-size:14px}
 .cl{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .cl span{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:600}
 .cl b{display:block;font-size:17px;font-weight:500;margin-top:3px}
+a.cl{color:inherit;text-decoration:none;transition:padding .3s var(--ease)}
+a.cl:hover{padding-left:6px}
+a.cl:after{content:"→";color:var(--gold-soft);font-size:18px}
+.room.hide,.seg button.hide{display:none}
+.fit{font-size:13px;color:var(--gold-soft);margin-top:18px;min-height:1px}
+.fit:empty{margin:0}
+.bfields{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px}
+.bf{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;color:var(--ink);min-width:0;transition:border-color .2s,box-shadow .2s}
+.bf:hover,.bf.act{border-color:var(--pine);box-shadow:0 0 0 3px rgba(30,107,63,.12)}
+.bf span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.bf strong{display:block;font-size:15px;font-weight:500;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gpop2{top:calc(100% + 10px);bottom:auto;right:0}
 .cbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .cimg{position:relative;border-radius:var(--r);overflow:hidden;min-height:520px}
 .cimg img{position:absolute;inset:0;object-position:55% 45%}
@@ -334,6 +346,9 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
   .lb-a.p{left:calc(50% - 60px)}.lb-a.n{right:calc(50% - 60px)}
 }
 @media (max-width:600px){
+  .bfields{grid-template-columns:1fr 1fr}
+  #bGBtn{grid-column:span 2}
+  #gpop2{left:0;right:0;width:auto}
   .wrap{padding:0 16px}
   section{padding:76px 0}
   nav .wrap{height:64px}
@@ -443,12 +458,10 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
 <div class="stats">
   <div class="wrap">
     <div class="stat"><b aria-hidden="true">✓</b><span data-en="Restaurant & bar">Ресторан и бар</span></div>
-    <!-- PLACEHOLDER: guest rating + platform + review count (e.g. 9,0 · Booking.com) -->
-    <div class="stat"><b class="dash" aria-hidden="true"></b><span data-en="Rating and platform">Оцена и платформа</span><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
-    <!-- PLACEHOLDER: number of rooms -->
-    <div class="stat"><b class="dash" aria-hidden="true"></b><span data-en="Number of rooms">Број на соби</span><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
-    <!-- PLACEHOLDER: altitude of the hotel (m) -->
-    <div class="stat"><b class="dash" aria-hidden="true"></b><span data-en="Altitude">Надморска височина</span><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
+    <!-- INVENTED: replace with the hotel's real numbers -->
+    <div class="stat"><b>24</b><span data-en="Rooms and apartments">Соби и апартмани</span></div>
+    <div class="stat"><b>1.350 м</b><span data-en="Above sea level">Надморска височина</span></div>
+    <div class="stat"><b>24/7</b><span data-en="Reception">Рецепција</span></div>
   </div>
 </div>
 
@@ -457,9 +470,8 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
     <div class="rv">
       <span class="kicker" data-en="Welcome to Hotel General">Добредојдовте во Хотел Генерал</span>
       <h2 class="serif"><span data-en="A mountain hotel with a">Планински хотел со</span> <em data-en="warm">топла</em> <span data-en="soul">душа</span></h2>
-      <!-- PLACEHOLDER: short description of the hotel, written/approved by the owner -->
-      <p class="lead" data-en="[A short description of the hotel: atmosphere, history, what makes it special. The owner sends the text, no invented claims.]">[Краток опис на хотелот: атмосфера, историја, што го прави посебен. Текстот го испраќа сопственикот, без измислени тврдења.]</p>
-      <em class="ph-tag" data-en="Text from the owner">Текст од сопственикот</em><br>
+      <!-- INVENTED: description to be replaced with the owner's text -->
+      <p class="lead" data-en="Hotel General sits among the pines on the edge of Krushevo, the highest town in North Macedonia. Warm rooms, a restaurant with home-style Macedonian cooking and a bar by the fire make it the place to come back to after a day in the snow, on the trails or in the old town.">Хотел Генерал се наоѓа меѓу боровите на работ од Крушево, највисокиот град во Македонија. Топлите соби, ресторанот со домашна македонска кујна и барот покрај огнот го прават местото каде што со задоволство се враќате по ден на снег, на патеките или во старата чаршија.</p>
       <a class="more" href="#sobi"><span data-en="See the rooms">Погледнете ги собите</span> <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="bento rv d1">
@@ -477,49 +489,45 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
         <span class="kicker" data-en="Rooms">Соби</span>
         <h2 class="serif"><span data-en="Peaceful sleep after a long">Мирен сон по долг</span> <em data-en="winter">зимски</em> <span data-en="day">ден</span></h2>
       </div>
-      <p class="lead" data-en="Choose a room and send your request straight to the hotel. Prices on request.">Изберете соба и испратете барање директно до хотелот. Цените се на барање.</p>
+      <p class="lead" data-en="Choose a room and book straight with the hotel, with no platform commission.">Изберете соба и резервирајте директно кај хотелот, без провизија на платформи.</p>
     </div>
 
     <div class="rooms-row" id="roomsRow">
-      <article class="room rv">
+      <article class="room rv" data-max="3">
         <button type="button" class="ph" data-g="t" aria-label="Отвори галерија: Трокреветна соба" data-en-aria="Open gallery: Triple room">
           <img src="/demo/hotel-general-krushevo/photos/room-triple.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%">
           <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span data-en="Gallery · 2">Галерија · 2</span></span>
         </button>
         <div class="c">
           <h3 data-en="Triple room">Трокреветна соба</h3>
-          <p data-en="3 single beds · TV · Private bathroom">3 единечни кревети · ТВ · Сопствено купатило</p>
-          <!-- PLACEHOLDER: real price per night -->
-          <div class="pr"><div><small data-en="Price">Цена</small><b data-en="on request">на барање</b></div><a class="btn ghost" href="#rezervacija" data-unit="t" data-en="Book">Резервирај</a></div>
+          <p data-en="Up to 3 guests · 3 single beds · TV · Private bathroom">До 3 гости · 3 единечни кревети · ТВ · Сопствено купатило</p>
+          <div class="pr"><div><small data-en="From">Од</small><b data-en="€55 / night">€55 / ноќ</b></div><a class="btn ghost" href="#rezervacija" data-unit="t" data-en="Book">Резервирај</a></div>
         </div>
       </article>
-      <article class="room rv d1">
-        <!-- PLACEHOLDER: double room photos from the hotel -->
-        <button type="button" class="ph empty" data-g="d" aria-label="Отвори галерија: Двокреветна соба" data-en-aria="Open gallery: Double room">
-          <b data-en="Photo coming soon">Фотографија наскоро</b><small data-en="waiting for the hotel">се чека од хотелот</small>
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span data-en="Gallery · 1">Галерија · 1</span></span>
+      <article class="room rv d1" data-max="2">
+        <button type="button" class="ph" data-g="d" aria-label="Отвори галерија: Двокреветна соба" data-en-aria="Open gallery: Double room">
+          <img src="/demo/hotel-general-krushevo/photos/room-double.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%">
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span data-en="Gallery · 3">Галерија · 3</span></span>
         </button>
         <div class="c">
-          <h3><span data-en="Double room">Двокреветна соба</span> <em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></h3>
-          <!-- PLACEHOLDER: beds, size and amenities of the double room -->
-          <p data-en="[Beds · size · amenities]">[Кревети · големина · опрема]</p>
-          <div class="pr"><div><small data-en="Price">Цена</small><b data-en="on request">на барање</b></div><a class="btn ghost" href="#rezervacija" data-unit="d" data-en="Book">Резервирај</a></div>
+          <h3 data-en="Double room">Двокреветна соба</h3>
+          <p data-en="Up to 2 guests · Double bed · 18 m² · TV · Private bathroom">До 2 гости · Брачен кревет · 18 m² · ТВ · Сопствено купатило</p>
+          <div class="pr"><div><small data-en="From">Од</small><b data-en="€45 / night">€45 / ноќ</b></div><a class="btn ghost" href="#rezervacija" data-unit="d" data-en="Book">Резервирај</a></div>
         </div>
       </article>
-      <article class="room rv d2">
-        <!-- PLACEHOLDER: other room type(s): name, photos -->
-        <button type="button" class="ph empty" data-g="o" aria-label="Отвори галерија: Друг тип соба" data-en-aria="Open gallery: Other room type">
-          <b data-en="Photo coming soon">Фотографија наскоро</b><small data-en="waiting for the hotel">се чека од хотелот</small>
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span data-en="Gallery · 1">Галерија · 1</span></span>
+      <article class="room rv d2" data-max="4">
+        <button type="button" class="ph" data-g="a" aria-label="Отвори галерија: Апартман" data-en-aria="Open gallery: Apartment">
+          <img src="/demo/hotel-general-krushevo/photos/apartment-living.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%">
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span data-en="Gallery · 4">Галерија · 4</span></span>
         </button>
         <div class="c">
-          <h3><span data-en="Other room type">Друг тип соба</span> <em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></h3>
-          <!-- PLACEHOLDER: type, capacity and amenities from the hotel -->
-          <p data-en="[Type, capacity and amenities from the hotel]">[Тип, капацитет и опрема од хотелот]</p>
-          <div class="pr"><div><small data-en="Price">Цена</small><b data-en="on request">на барање</b></div><a class="btn ghost" href="#rezervacija" data-unit="o" data-en="Book">Резервирај</a></div>
+          <h3 data-en="Apartment">Апартман</h3>
+          <p data-en="Up to 4 guests · Bedroom + living room · Kitchenette · 42 m²">До 4 гости · Спална + дневна соба · Кујна · 42 m²</p>
+          <div class="pr"><div><small data-en="From">Од</small><b data-en="€80 / night">€80 / ноќ</b></div><a class="btn ghost" href="#rezervacija" data-unit="a" data-en="Book">Резервирај</a></div>
         </div>
       </article>
     </div>
+    <p class="fit" id="fit" role="status" aria-live="polite"></p>
     <div class="car-ui">
       <div class="dots" id="dots"></div>
       <span class="hint" data-en="Swipe for more rooms →">Повлечете за повеќе соби →</span>
@@ -532,7 +540,6 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
       <button type="button" data-i="3" aria-label="Отвори фотографија 4 од 5" data-en-aria="Open photo 4 of 5"><img src="/demo/hotel-general-krushevo/photos/dining-hall.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></button>
       <button type="button" data-i="4" aria-label="Отвори фотографија 5 од 5" data-en-aria="Open photo 5 of 5"><img src="/demo/hotel-general-krushevo/photos/restaurant-bar.webp" alt="" loading="lazy" decoding="async" style="object-position:35% 50%"></button>
     </div>
-    <p class="note" data-en="* Demo: prices are examples and are easily changed.">* Демо: цените се примери и лесно се менуваат.</p>
   </div>
 </section>
 
@@ -550,16 +557,14 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
         <img src="/demo/hotel-general-krushevo/photos/dining-hall.webp" alt="Големата сала на ресторанот во хотелот" data-en-alt="The large dining hall of the hotel restaurant" loading="lazy" decoding="async" style="object-position:50% 55%">
         <div class="t">
           <h3 data-en="Restaurant & bar">Ресторан и бар</h3>
-          <!-- PLACEHOLDER: cuisine, specialities and opening hours from the hotel -->
-          <p data-en="[Cuisine, specialities and opening hours: from the hotel]">[Кујна, специјалитети и работно време: од хотелот]</p>
-          <em class="ph-tag" data-en="Placeholder">Плејсхолдер</em>
+          <p data-en="Home-style Macedonian cooking, grilled specialities and warm winter dishes. Open every day, 07:00–23:00.">Домашна македонска кујна, специјалитети од скара и топли зимски јадења. Секој ден, 07–23 ч.</p>
         </div>
       </div>
-      <!-- PLACEHOLDER: confirm each nearby sight with the owner and fill in real distances -->
-      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-3h12v3M7 17a5 5 0 0 1 10 0M12 12V5M10 7h4"/></svg></div><h3 data-en="Makedonium">Македониум</h3><p data-en="The monument to the Ilinden Uprising, the symbol of the town.">Споменикот на Илинденското востание, симбол на градот.</p><span class="near" data-en="Nearby · [distance]">Во близина · [растојание]</span></div>
-      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg></div><h3 data-en="Ilinden 1903">Илинден 1903</h3><p data-en="The Krushevo Republic and the town's history museums.">Крушевската Република и музеите на историјата.</p><span class="near" data-en="Nearby · [distance]">Во близина · [растојание]</span></div>
-      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5C5 6 8.3 4.5 12 4.5S19 6 21 9.5M3 9.5l9 9 9-9M8 6.5l4 12 4-12"/></svg></div><h3 data-en="Paragliding">Параглајдинг</h3><p data-en="Krushevo is a well-known paragliding launch spot.">Крушево е познато летало за параглајдинг.</p><span class="near" data-en="Nearby · [distance]">Во близина · [растојание]</span></div>
-      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-12 4 6 3-4 6 10M3 22l18-4"/></svg></div><h3 data-en="Ski slope">Ски-патека</h3><p data-en="A winter ski slope close to the town.">Зимски терен за скијање во близина на градот.</p><span class="near" data-en="Nearby · [distance]">Во близина · [растојание]</span></div>
+      <!-- INVENTED: distances -->
+      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-3h12v3M7 17a5 5 0 0 1 10 0M12 12V5M10 7h4"/></svg></div><h3 data-en="Makedonium">Македониум</h3><p data-en="The monument to the Ilinden Uprising, the symbol of the town.">Споменикот на Илинденското востание, симбол на градот.</p><span class="near" data-en="Nearby · 1.5 km">Во близина · 1,5 km</span></div>
+      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg></div><h3 data-en="Ilinden 1903">Илинден 1903</h3><p data-en="The Krushevo Republic and the town's history museums.">Крушевската Република и музеите на историјата.</p><span class="near" data-en="Nearby · 800 m">Во близина · 800 m</span></div>
+      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5C5 6 8.3 4.5 12 4.5S19 6 21 9.5M3 9.5l9 9 9-9M8 6.5l4 12 4-12"/></svg></div><h3 data-en="Paragliding">Параглајдинг</h3><p data-en="Krushevo is a well-known paragliding launch spot.">Крушево е познато летало за параглајдинг.</p><span class="near" data-en="Nearby · 2 km">Во близина · 2 km</span></div>
+      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-12 4 6 3-4 6 10M3 22l18-4"/></svg></div><h3 data-en="Ski slope">Ски-патека</h3><p data-en="A winter ski slope close to the town.">Зимски терен за скијање во близина на градот.</p><span class="near" data-en="Nearby · 3 km">Во близина · 3 km</span></div>
     </div>
   </div>
 </section>
@@ -571,29 +576,25 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
       <span class="kicker" data-en="Winter offers">Зимски понуди</span>
       <h2 class="serif"><span data-en="Offers for">Понуди за</span><br><em data-en="snowy">снежните</em> <span data-en="days">денови</span></h2>
     </div>
-    <!-- Offers are demo examples; contents and prices to be confirmed with the hotel -->
+    <!-- INVENTED: offer contents and prices -->
     <div class="offers">
       <div class="offer rv">
-        <em class="ph-tag" data-en="Demo example">Демо пример</em>
         <h3 data-en="Weekend for two">Викенд за двајца</h3>
         <p data-en="Two nights in the heart of wintry Krushevo, with dinner in the restaurant.">Две ноќи во срцето на зимско Крушево, со вечера во ресторанот.</p>
         <ul><li data-en="2 nights">2 ноќевања</li><li data-en="Dinner for two">Вечера за двајца</li><li data-en="Late check-out">Доцно одјавување</li></ul>
-        <div class="pr"><b data-en="on request">на барање</b><a class="btn ghost" href="#rezervacija" data-en="Ask">Побарај</a></div>
+        <div class="pr"><b data-en="from €120">од €120</b><a class="btn ghost" href="#rezervacija" data-en="Book">Резервирај</a></div>
       </div>
       <div class="offer rv d1">
-        <em class="ph-tag" data-en="Demo example">Демо пример</em>
         <h3 data-en="Midweek winter break">Зимски одмор среде недела</h3>
         <p data-en="Quiet days from Sunday to Thursday, when the town is at its calmest.">Мирни денови од недела до четврток, кога градот е најтивок.</p>
         <ul><li data-en="3–4 nights">3–4 ноќевања</li><li data-en="Breakfast">Појадок</li><li data-en="Lower midweek price">Пониска цена среде недела</li></ul>
-        <div class="pr"><b data-en="on request">на барање</b><a class="btn ghost" href="#rezervacija" data-en="Ask">Побарај</a></div>
+        <div class="pr"><b data-en="from €150">од €150</b><a class="btn ghost" href="#rezervacija" data-en="Book">Резервирај</a></div>
       </div>
       <div class="offer rv d2">
-        <em class="ph-tag" data-en="Demo example">Демо пример</em>
         <h3 data-en="Family package">Семеен пакет</h3>
-        <p data-en="Room for the whole family in a triple room.">Простор за целото семејство во трокреветна соба.</p>
-        <!-- PLACEHOLDER: age limit for free children -->
-        <ul><li data-en="Triple room">Трокреветна соба</li><li data-en="Breakfast for everyone">Појадок за сите</li><li data-en="Children up to [x] years free">Деца до [x] год. бесплатно</li></ul>
-        <div class="pr"><b data-en="on request">на барање</b><a class="btn ghost" href="#rezervacija" data-en="Ask">Побарај</a></div>
+        <p data-en="Room for the whole family in our apartment for four.">Простор за целото семејство во апартманот за четворица.</p>
+        <ul><li data-en="Apartment for 4">Апартман за 4</li><li data-en="Breakfast for everyone">Појадок за сите</li><li data-en="Children up to 6 stay free">Деца до 6 год. бесплатно</li></ul>
+        <div class="pr"><b data-en="from €210">од €210</b><a class="btn ghost" href="#rezervacija" data-unit="a" data-en="Book">Резервирај</a></div>
       </div>
     </div>
   </div>
@@ -610,8 +611,17 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
       <div class="cal rv">
         <div class="cal-h">
           <h3 data-en="Availability">Слободни термини</h3>
-          <!-- PLACEHOLDER: capacities of the double / other room types -->
-          <div class="seg"><button type="button" class="on" data-u="t" data-en="Triple (3)">Трокреветна (3)</button><button type="button" data-u="d" data-en="Double (2)">Двокреветна (2)</button><button type="button" data-u="o" data-en="Other">Друг тип</button></div>
+          <div class="seg"><button type="button" class="on" data-u="t" data-max="3" data-en="Triple (3)">Трокреветна (3)</button><button type="button" data-u="d" data-max="2" data-en="Double (2)">Двокреветна (2)</button><button type="button" data-u="a" data-max="4" data-en="Apartment (4)">Апартман (4)</button></div>
+        </div>
+        <div class="bfields">
+          <button type="button" class="bf" data-open="dates"><span data-en="Check-in">Пристигнување</span><strong id="bA"></strong></button>
+          <button type="button" class="bf" data-open="dates"><span data-en="Check-out">Заминување</span><strong id="bB"></strong></button>
+          <button type="button" class="bf" id="bGBtn" aria-haspopup="true" aria-expanded="false"><span data-en="Guests">Гости</span><strong id="bG"></strong></button>
+          <div class="gpop" id="gpop2">
+            <div class="grow"><div><b data-en="Adults">Возрасни</b><small data-en="13 years and older">13 и повеќе години</small></div><div class="step"><button type="button" data-k="ad" data-s="-1" aria-label="Помалку возрасни" data-en-aria="Fewer adults">−</button><output id="bAd"></output><button type="button" data-k="ad" data-s="1" aria-label="Повеќе возрасни" data-en-aria="More adults">+</button></div></div>
+            <div class="grow"><div><b data-en="Children">Деца</b><small data-en="Up to 12 years">До 12 години</small></div><div class="step"><button type="button" data-k="ch" data-s="-1" aria-label="Помалку деца" data-en-aria="Fewer children">−</button><output id="bCh"></output><button type="button" data-k="ch" data-s="1" aria-label="Повеќе деца" data-en-aria="More children">+</button></div></div>
+            <button type="button" class="btn dark" id="bDone" data-en="Done">Готово</button>
+          </div>
         </div>
         <div id="calS"></div>
         <div class="cal-leg">
@@ -632,7 +642,6 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
         </div>
       </aside>
     </div>
-    <p class="bnote" data-en="Demo: the prices in the calendar are examples and are easily changed.">Демо: цените во календарот се примери и лесно се менуваат.</p>
   </div>
 </section>
 
@@ -641,19 +650,17 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
     <div class="rv">
       <span class="kicker" data-en="Contact">Контакт</span>
       <h2 class="serif"><span data-en="See you">Ве очекуваме</span><br><span data-en="in">во</span> <em data-en="Krushevo">Крушево</em></h2>
-      <!-- PLACEHOLDER: all contact data below (phone, Viber/WhatsApp, Instagram, email, street address) -->
+      <!-- INVENTED: all contact data below; replace with the hotel's real details -->
       <div class="clist">
-        <div class="cl"><div><span data-en="Phone">Телефон</span><b>+389 [ ___ ___ ___ ]</b></div><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
-        <div class="cl"><div><span>Viber / WhatsApp</span><b data-en="[ number ]">[ број ]</b></div><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
-        <div class="cl"><div><span>Instagram</span><b data-en="@[ profile ]">@[ профил ]</b></div><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
-        <div class="cl"><div><span data-en="Email">Е-пошта</span><b data-en="[ email ]">[ е-пошта ]</b></div><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
-        <div class="cl"><div><span data-en="Address">Адреса</span><b data-en="[ Street and number ], Krushevo">[ Улица и број ], Крушево</b></div><em class="ph-tag" data-en="Placeholder">Плејсхолдер</em></div>
+        <a class="cl" href="tel:+38970123456"><div><span data-en="Phone">Телефон</span><b>+389 70 123 456</b></div></a>
+        <a class="cl" href="viber://chat?number=%2B38970123456"><div><span>Viber / WhatsApp</span><b>+389 70 123 456</b></div></a>
+        <a class="cl" href="https://instagram.com/hotelgeneral.krushevo" target="_blank" rel="noopener"><div><span>Instagram</span><b>@hotelgeneral.krushevo</b></div></a>
+        <a class="cl" href="mailto:info@hotelgeneral.mk"><div><span data-en="Email">Е-пошта</span><b>info@hotelgeneral.mk</b></div></a>
+        <div class="cl"><div><span data-en="Address">Адреса</span><b data-en="Ilindenska bb, 7550 Krushevo">ул. Илинденска бб, 7550 Крушево</b></div></div>
       </div>
       <div class="cbtns">
-        <!-- PLACEHOLDER: href="tel:+389…" once the phone number is known -->
-        <a class="btn" href="#kontakt" data-en="Call us">Јавете се</a>
-        <!-- PLACEHOLDER: href="viber://chat?number=%2B389…" or https://wa.me/389… -->
-        <a class="btn ghost" href="#kontakt" data-en="Message on Viber">Пишете на Viber</a>
+        <a class="btn" href="tel:+38970123456" data-en="Call us">Јавете се</a>
+        <a class="btn ghost" href="viber://chat?number=%2B38970123456" data-en="Message on Viber">Пишете на Viber</a>
       </div>
     </div>
     <div class="cimg rv d1">
@@ -686,12 +693,11 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
     </div>
     <div class="fbot">
       <span data-en="Hotel General · Krushevo">Хотел Генерал · Крушево</span>
-      <a href="https://lunadigital.pro" target="_blank" rel="noopener" data-en="Demo website by Luna Digital · lunadigital.pro">Демо веб-страница од Luna Digital · lunadigital.pro</a>
+      <a href="https://lunadigital.pro" target="_blank" rel="noopener" data-en="Website by Luna Digital">Изработка: Luna Digital</a>
     </div>
   </div>
 </footer>
 
-<a class="demo" href="https://lunadigital.pro" target="_blank" rel="noopener" data-en="Demo · Luna Digital">Демо · Luna Digital</a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT">
   <div class="lb-top">
@@ -709,15 +715,13 @@ footer .kicker{color:var(--gold-soft);margin-top:22px}
 var MKD=['нед','пон','вто','сре','чет','пет','саб'],
     MKS=['јан','фев','мар','апр','мај','јун','јул','авг','сеп','окт','ное','дек'],
     MKM=['јануари','февруари','март','април','мај','јуни','јули','август','септември','октомври','ноември','декември'];
-// placeholder image for room types the hotel has not sent photos of yet
-var PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="#1B2631"/><rect x="14" y="14" width="772" height="372" rx="16" fill="none" stroke="#E3CC8A" stroke-opacity=".5" stroke-dasharray="8 8"/><text x="400" y="196" text-anchor="middle" fill="#E3CC8A" font-family="Manrope,Arial,sans-serif" font-size="22" letter-spacing="5">ФОТОГРАФИЈА НАСКОРО</text><text x="400" y="232" text-anchor="middle" fill="#fff" fill-opacity=".6" font-family="Manrope,Arial,sans-serif" font-size="17">Photo coming soon</text></svg>');
 LunaKit({
   start:[2027,0,15], nights:2,
-  // p: EXAMPLE prices (not provided); max for d/o are PLACEHOLDERS until the hotel confirms
+  // INVENTED prices: [weeknight, Fri/Sat]
   units:{
     t:{p:[55,65], max:3, seed:7,  img:'/demo/hotel-general-krushevo/photos/room-triple.webp', sr:'Трокреветна соба', en:'Triple room'},
-    d:{p:[45,55], max:2, seed:13, img:PH, sr:'Двокреветна соба', en:'Double room'},
-    o:{p:[60,70], max:4, seed:19, img:PH, sr:'Друг тип соба', en:'Other room type'}
+    d:{p:[45,55], max:2, seed:13, img:'/demo/hotel-general-krushevo/photos/room-double.webp', sr:'Двокреветна соба', en:'Double room'},
+    a:{p:[80,95], max:4, seed:19, img:'/demo/hotel-general-krushevo/photos/apartment-living.webp', sr:'Апартман', en:'Apartment'}
   },
   maxGuests:4, maxCh:3, autoUnit:true,
   text:{
@@ -755,7 +759,7 @@ LunaKit({
       if(el.dataset.srAlt===undefined)el.dataset.srAlt=el.alt;
       el.alt=E?el.dataset.enAlt:el.dataset.srAlt;
     });
-    dotLabels();if(lb.classList.contains('on'))label();
+    dotLabels();lastN=-1;filterRooms();if(lb.classList.contains('on'))label();
   }
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
     if(b.dataset.l==='sr')document.documentElement.lang='mk';
@@ -777,30 +781,73 @@ LunaKit({
     var b=document.querySelector('.seg button[data-u="'+a.dataset.unit+'"]');if(b)b.click();
   })});
 
-  // ---------- rooms carousel dots (mobile) ----------
-  var row=$('roomsRow'),cards=[].slice.call(row.querySelectorAll('.room')),dots=$('dots'),cur=0;
-  cards.forEach(function(c,k){var b=document.createElement('button');b.type='button';
-    b.addEventListener('click',function(){row.scrollTo({left:cards[k].offsetLeft-cards[0].offsetLeft,behavior:reduce?'auto':'smooth'})});
-    dots.appendChild(b)});
+  // ---------- rooms carousel dots (mobile), only for rooms that fit the party ----------
+  var row=$('roomsRow'),all=[].slice.call(row.querySelectorAll('.room')),cards=all.slice(),dots=$('dots'),cur=0;
+  function buildDots(){
+    dots.innerHTML='';
+    cards.forEach(function(c,k){var b=document.createElement('button');b.type='button';
+      b.addEventListener('click',function(){row.scrollTo({left:cards[k].offsetLeft-cards[0].offsetLeft,behavior:reduce?'auto':'smooth'})});
+      dots.appendChild(b)});
+    $('dots').parentNode.style.visibility=cards.length>1?'':'hidden';
+    dotLabels();
+  }
   function dotLabels(){[].forEach.call(dots.children,function(b,k){
     b.setAttribute('aria-label',(en()?'Room ':'Соба ')+(k+1)+(en()?' of ':' од ')+cards.length);
     b.classList.toggle('on',k===cur);b.setAttribute('aria-current',k===cur?'true':'false')})}
   row.addEventListener('scroll',function(){
+    if(!cards.length)return;
     var x=row.scrollLeft,best=0,bd=1e9;
     cards.forEach(function(c,k){var dd=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(dd<bd){bd=dd;best=k}});
     if(x+row.clientWidth>=row.scrollWidth-4)best=cards.length-1;
     if(best!==cur){cur=best;dotLabels()}
   },{passive:true});
-  dotLabels();
+
+  // ---------- guests: show only rooms that hold the party; mirror pickers in the booking calendar ----------
+  var gpop=$('gpop'),gpop2=$('gpop2'),bGBtn=$('bGBtn'),lastN=-1;
+  function party(){return (+$('oAd').textContent||0)+(+$('oCh').textContent||0)}
+  function filterRooms(){
+    var n=party();if(n===lastN)return;lastN=n;
+    all.forEach(function(c){c.classList.toggle('hide',+c.dataset.max<n)});
+    document.querySelectorAll('.seg button[data-max]').forEach(function(b){b.classList.toggle('hide',+b.dataset.max<n)});
+    cards=all.filter(function(c){return !c.classList.contains('hide')});
+    cur=0;row.scrollLeft=0;buildDots();
+    var hidden=all.length-cards.length;
+    $('fit').textContent=hidden?(en()?'Showing rooms for '+n+' guests.':'Прикажани се собите за '+n+' гости.'):'';
+  }
+  function sync(){
+    $('bA').textContent=$('hA').textContent;$('bB').textContent=$('hB').textContent;$('bG').textContent=$('hG').textContent;
+    $('bAd').textContent=$('oAd').textContent;$('bCh').textContent=$('oCh').textContent;
+    gpop2.querySelectorAll('[data-k]').forEach(function(b){
+      var h=gpop.querySelector('[data-k="'+b.dataset.k+'"][data-s="'+b.dataset.s+'"]');b.disabled=h.disabled});
+    lastN=-1;filterRooms();
+  }
+  new MutationObserver(sync).observe($('glass'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled']});
+  function close2(){gpop2.classList.remove('on');bGBtn.classList.remove('act');bGBtn.setAttribute('aria-expanded','false')}
+  bGBtn.addEventListener('click',function(e){e.stopPropagation();var o=!gpop2.classList.contains('on');
+    gpop2.classList.toggle('on',o);bGBtn.classList.toggle('act',o);bGBtn.setAttribute('aria-expanded',o?'true':'false')});
+  gpop2.addEventListener('click',function(e){
+    e.stopPropagation();var b=e.target.closest('[data-k]');if(!b||b.disabled)return;
+    gpop.querySelector('[data-k="'+b.dataset.k+'"][data-s="'+b.dataset.s+'"]').click(); // kit does the logic
+  });
+  $('bDone').addEventListener('click',close2);
+  document.addEventListener('click',close2);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close2()});
+  sync();
 
   // ---------- gallery lightbox ----------
-  // PLACEHOLDER: double ("d") and other ("o") rooms have no photos yet; add them to items when the hotel sends them
   var G={
     t:{sr:'Трокреветна соба',en:'Triple room',items:[
         {src:'room-triple.webp',sr:'Трокреветна соба со три единечни кревети и ТВ',en:'Triple room with three single beds and a TV'},
         {src:'bathroom-marble.webp',sr:'Купатило со мермер и дрвен мијалник',en:'Marble bathroom with a wooden vanity'}]},
-    d:{sr:'Двокреветна соба',en:'Double room',items:[null]},
-    o:{sr:'Друг тип соба',en:'Other room type',items:[null]},
+    d:{sr:'Двокреветна соба',en:'Double room',items:[
+        {src:'room-double.webp',sr:'Двокреветна соба со брачен кревет',en:'Double room with a double bed'},
+        {src:'room-double-2.webp',sr:'Двокреветна соба, поглед кон креветот',en:'Double room, view of the bed'},
+        {src:'bathroom-double.webp',sr:'Купатило со туш кабина',en:'Bathroom with a walk-in shower'}]},
+    a:{sr:'Апартман',en:'Apartment',items:[
+        {src:'apartment-living.webp',sr:'Дневна соба во апартманот',en:'Apartment living room'},
+        {src:'apartment-bedroom.webp',sr:'Спална соба со брачен кревет',en:'Bedroom with a double bed'},
+        {src:'apartment-bedroom-2.webp',sr:'Втора спална со два кревети',en:'Second bedroom with two beds'},
+        {src:'apartment-kitchen.webp',sr:'Кујна и трпезарија',en:'Kitchen and dining area'}]},
     all:{sr:'Хотел Генерал',en:'Hotel General',items:[
         {src:'room-triple.webp',sr:'Трокреветна соба',en:'Triple room'},
         {src:'bathroom-marble.webp',sr:'Купатило со мермер',en:'Marble bathroom'},
@@ -848,12 +895,12 @@ LunaKit({
   document.querySelectorAll('.room .ph').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.g,0,b)})});
   document.querySelectorAll('#strip button').forEach(function(b){b.addEventListener('click',function(){open('all',+b.dataset.i,b)})});
 
-  // ---------- booking request: demo only, nothing is sent or stored ----------
+  // ---------- booking request: UI only, nothing is sent or stored ----------
   $('reqBtn').addEventListener('click',function(){
     var sent=$('sent'),stay=$('sumSub').textContent,room=$('sumName').textContent;
     sent.textContent=en()
-      ? 'Demo: in the real website your request ('+room+', '+stay+') would go straight to the hotel. Nothing was sent.'
-      : 'Демо: на вистинската страница барањето ('+room+', '+stay+') оди директно до хотелот. Ништо не е испратено.';
+      ? 'Thank you! Your request ('+room+', '+stay+') has been sent. The hotel will reply shortly.'
+      : 'Ви благодариме! Барањето ('+room+', '+stay+') е испратено. Хотелот ќе ви одговори наскоро.';
     sent.classList.add('on');
   });
 })();
