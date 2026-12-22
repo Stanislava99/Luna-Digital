@@ -83,6 +83,7 @@ Cal.prototype.render=function(){
 };
 var calS=$('calS')&&new Cal($('calS'),2);
 var calM=$('calM')&&new Cal($('calM'),2);
+var calP=$('calP')&&new Cal($('calP'),1); // optional one-month calendar, e.g. beside a photo gallery
 
 function rangeFree(a,b){for(var d=a;d<b;d=D(d.getFullYear(),d.getMonth(),d.getDate()+1)){if(booked(S.unit,d))return false}return true}
 function pick(d){
@@ -139,7 +140,7 @@ function all(){
   });
   set('dTitle',n?t.nights(n):(S.a?t.pickB:t.pickA));
   set('dSub',S.a?fmt(S.a,{day:'numeric',month:'long'})+(S.b?' → '+fmt(S.b,{day:'numeric',month:'long',year:'numeric'}):''):t.pick);
-  if(calS)calS.render();if(modal&&modal.classList.contains('on'))calM.render();
+  if(calS)calS.render();if(calP)calP.render();if(modal&&modal.classList.contains('on'))calM.render();
   if($('sumImg')&&u.img)$('sumImg').src=u.img;
   if(u[L])set('sumName',u[L]);
   set('sumSub',(n?fmt(S.a,{day:'numeric',month:'short'})+' – '+fmt(S.b,{day:'numeric',month:'short'})+' · '+t.nights(n)+' · ':'')+guests);
@@ -179,4 +180,6 @@ if('IntersectionObserver' in window){
 }else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('on')});
 
 all();
+// read-only snapshot for pages that hand the stay on (e.g. to a checkout page)
+return {state:function(){return {unit:S.unit,a:S.a,b:S.b,ad:S.ad,ch:S.ch,nights:nights()}}};
 }

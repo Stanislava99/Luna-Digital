@@ -15,7 +15,10 @@ const nextConfig: NextConfig = {
   },
   // Client demo pages live as static files in public/demo/<name>/index.html
   async rewrites() {
-    return [{ source: "/demo/:slug", destination: "/demo/:slug/index.html" }];
+    return [
+      { source: "/demo/:slug", destination: "/demo/:slug/index.html" },
+      { source: "/demo/:slug/checkout", destination: "/demo/:slug/checkout.html" },
+    ];
   },
   images: {
     remotePatterns: [
