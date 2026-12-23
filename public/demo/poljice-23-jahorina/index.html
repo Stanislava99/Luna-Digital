@@ -51,16 +51,18 @@ a{color:inherit}
 .nr .btn{padding:11px 18px;font-size:13px}
 
 /* ---------- hero: photo, headline behind the ridge, cut-out ridge, headline in front ---------- */
-.hero{position:relative;height:calc(var(--s)*.62);min-height:620px;overflow:hidden;background:linear-gradient(#538bd7,#7aa9e2)}
+.hero{position:relative;height:calc(var(--s)*.62);min-height:620px;overflow:hidden;background:linear-gradient(#063a4f,#155a78)}
 .hero .bg,.hero .front{position:absolute;left:50%;width:var(--s);max-width:none;transform:translateX(-50%);top:calc(var(--s)*.03);pointer-events:none}
 .hero .front{z-index:2}
+/* same dimming on both layers so the cut stays invisible; white headline needs it over the snow */
+.hero .bg,.hero .front{filter:brightness(.86) contrast(1.06)}
 /* shade the pale clouds so the white nav reads */
 .hero::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:200px;background:linear-gradient(rgba(12,38,70,.42),rgba(12,38,70,0));pointer-events:none}
 .hero .bg,.hero .front{-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
 .hero h1{font-weight:900;color:#fff;text-transform:uppercase;line-height:.8;letter-spacing:-.02em;font-size:var(--fs)}
 .hero h1 span{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
 .hero .l1{z-index:1;top:calc(var(--s)*.258 - var(--fs)*.8);text-shadow:0 4px 30px rgba(20,60,120,.18)}
-.hero .l2{z-index:3;top:calc(var(--s)*.262);padding-left:18%;text-shadow:0 6px 40px rgba(5,15,35,.35)}
+.hero .l2{z-index:3;top:calc(var(--s)*.262);padding-left:18%;text-shadow:0 2px 10px rgba(5,20,35,.45),0 8px 50px rgba(5,20,35,.6)}
 .bar{position:absolute;z-index:5;left:50%;top:calc(var(--s)*.41);transform:translateX(-50%);width:min(900px,calc(100% - 40px));display:flex;align-items:center;gap:6px;padding:12px 12px 12px 26px;border-radius:22px;background:rgba(23,50,42,.55);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.16);color:#fff;box-shadow:0 30px 60px rgba(5,15,35,.25)}
 .bar .lbl{font-weight:800;font-size:13px;line-height:1.1;letter-spacing:.06em;text-transform:uppercase;padding-right:22px;margin-right:6px;border-right:1px solid rgba(255,255,255,.25)}
 .bar .lbl b{display:block;font-size:19px;letter-spacing:.02em}
@@ -412,7 +414,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="copy">
       <span>© 2026 Apartman Poljice 23 · Jahorina</span>
-      <span data-en="Mountain photo: Julian Nyča, Wikimedia Commons, CC BY-SA 3.0">Fotografija planine: Julian Nyča, Wikimedia Commons, CC BY-SA 3.0</span>
+      <span data-en="Mountain photo: Nenad Radojčić, Unsplash">Fotografija planine: Nenad Radojčić, Unsplash</span>
     </div>
   </div>
 </footer>
